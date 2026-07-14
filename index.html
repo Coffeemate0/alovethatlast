@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Forever Story ❤️</title>
+
+<!-- ===================== FONTS ===================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- ===================== LIBRARIES ===================== -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.2/confetti.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<!-- html2canvas: turns the "Certificate of Forever" into a downloadable PNG image -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<!-- jsPDF: turns the agreement text into a downloadable PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+/* ============================================================
+   OUR FOREVER STORY — Design tokens
+   Palette:  --blush #FBE7EF | --lavender #EDE3F7 | --white #FFFDFB
+             --gold #C9A15E | --plum #4A2545 (headings/ink) | --rose #E38AA6
+   Display face: 'Cormorant Garamond' (italic accents)
+   Body face:    'Quicksand'
+   Label face:   'Poppins' (small-caps eyebrows, "Chapter" markers)
+   Signature element: a hand-drawn wax-seal heart used for every primary
+   button/nav-dot, and torn-ribbon chapter dividers between sections —
+   the whole site reads like a storybook being turned page by page.
+   ============================================================ */
+
+:root{
+  --blush:#FBE7EF;
+  --blush-deep:#F6D3E3;
+  --lavender:#EDE3F7;
+  --lavender-deep:#DDD0F2;
+  --white:#FFFDFB;
+  --gold:#C9A15E;
+  --gold-light:#E4C88C;
+  --plum:#4A2545;
+  --plum-soft:#7A4A72;
+  --rose:#E38AA6;
+  --rose-deep:#D46389;
+  --shadow: 0 20px 60px -20px rgba(74,37,69,.35);
+  --radius: 22px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Quicksand',sans-serif;
+  color:var(--plum);
+  background:linear-gradient(180deg,var(--blush) 0%, var(--lavender) 100%);
+  overflow-x:hidden;
+  cursor:none;
+}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;}
+.eyebrow{
+  font-family:'Poppins',sans-serif;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  font-size:.72rem;
+  color:var(--gold);
+  font-weight:600;
+}
+img{max-width:100%;display:block;}
+button{font-family:'Quicksand',sans-serif;cursor:none;}
+a{cursor:none;}
+
+/* ---------- custom heart cursor ---------- */
+#cursor-heart{
+  position:fixed;top:0;left:0;width:22px;height:22px;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .12s ease;
+  will-change:transform;
+}
+#cursor-heart svg{width:100%;height:100%;filter:drop-shadow(0 2px 4px rgba(212,99,137,.5));}
+.cursor-trail{
+  position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;
+  background:var(--rose-deep);opacity:.55;pointer-events:none;z-index:9998;
+}
+
+/* ---------- floating hearts / sparkle canvas ---------- */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:var(--blush);}
+::-webkit-scrollbar-thumb{background:var(--gold-light);border-radius:10px;}
+
+/* ============================================================
+   LOGIN GATE
+   ============================================================ */
+#login-gate{
+  position:fixed;inset:0;z-index:5000;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(227,138,166,.35), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(201,161,94,.25), transparent 55%),
+    linear-gradient(160deg,#3a1f3a 0%, #582a52 45%, #7a3f63 100%);
+  transition:opacity .9s ease, visibility .9s ease;
+}
+#login-gate.hidden{opacity:0;visibility:hidden;}
+
+.login-card{
+  position:relative;
+  width:100%;max-width:440px;
+  padding:48px 38px 40px;
+  border-radius:28px;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.5);
+  text-align:center;
+  color:#fff;
+  animation:floatCard 6s ease-in-out infinite;
+}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.seal{
+  width:66px;height:66px;margin:0 auto 14px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 60%, #a9803f 100%);
+  box-shadow:0 8px 20px rgba(0,0,0,.35), inset 0 2px 4px rgba(255,255,255,.6);
+  font-size:28px;
+}
+.login-card h1{font-size:1.9rem;font-weight:600;font-style:italic;margin-bottom:6px;}
+.login-sub{font-size:.95rem;opacity:.88;margin-bottom:26px;font-weight:500;}
+
+.field{text-align:left;margin-bottom:16px;}
+.field label{
+  display:block;font-family:'Poppins',sans-serif;font-size:.68rem;
+  letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px;opacity:.85;
+}
+.field input{
+  width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.12);color:#fff;font-size:1rem;outline:none;
+  transition:border .2s, background .2s;
+}
+.field input::placeholder{color:rgba(255,255,255,.55);}
+.field input:focus{border-color:var(--gold-light);background:rgba(255,255,255,.2);}
+
+#login-btn{
+  width:100%;margin-top:8px;padding:14px;border:none;border-radius:16px;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:#4a2545;font-weight:700;font-size:1rem;letter-spacing:.02em;
+  box-shadow:0 10px 25px -8px rgba(201,161,94,.7);
+  transition:transform .2s ease;
+}
+#login-btn:hover{transform:translateY(-2px) scale(1.01);}
+#login-btn:active{transform:translateY(0) scale(.98);}
+
+.love-meter{margin-top:18px;text-align:left;}
+.love-meter .lm-label{font-size:.68rem;font-family:'Poppins',sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:6px;}
+.lm-track{width:100%;height:8px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden;}
+.lm-fill{height:100%;width:8%;border-radius:8px;background:linear-gradient(90deg,var(--rose),var(--gold-light));transition:width .35s ease;}
+
+.hint-row{margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;}
+.hint-btn{background:none;border:none;color:var(--gold-light);text-decoration:underline;font-size:.8rem;}
+#feedback-msg{min-height:20px;margin-top:12px;font-size:.9rem;font-weight:600;color:var(--gold-light);}
+#hint-box{margin-top:10px;font-size:.82rem;opacity:.9;font-style:italic;min-height:18px;}
+
+.gate-hearts{position:absolute;inset:0;overflow:hidden;border-radius:28px;pointer-events:none;}
+
+/* success overlay */
+#welcome-overlay{
+  position:fixed;inset:0;z-index:5500;display:none;
+  align-items:center;justify-content:center;flex-direction:column;
+  background:radial-gradient(circle at 50% 40%, rgba(227,138,166,.55), rgba(58,31,58,.92));
+  color:#fff;text-align:center;
+}
+#welcome-overlay h2{font-size:3rem;font-style:italic;font-weight:600;}
+#welcome-overlay p{margin-top:10px;font-family:'Poppins',sans-serif;letter-spacing:.08em;opacity:.9;}
+.achievement{
+  margin-top:22px;padding:10px 22px;border-radius:40px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);
+  font-family:'Poppins',sans-serif;font-size:.8rem;letter-spacing:.08em;
+}
+
+/* ============================================================
+   MAIN SITE
+   ============================================================ */
+#site{display:none;position:relative;z-index:1;}
+#site.show{display:block;}
+
+/* nav dots (wax-seal signature) */
+#chapter-nav{
+  position:fixed;right:18px;top:50%;transform:translateY(-50%);
+  z-index:200;display:flex;flex-direction:column;gap:14px;
+}
+#chapter-nav a{
+  width:14px;height:14px;border-radius:50%;
+  background:rgba(74,37,69,.18);border:1px solid var(--gold);
+  display:block;position:relative;transition:.25s;
+}
+#chapter-nav a.active,#chapter-nav a:hover{background:var(--gold);transform:scale(1.35);}
+@media (max-width:860px){#chapter-nav{display:none;}}
+
+section{position:relative;padding:110px 8vw;overflow:hidden;}
+.chapter-label{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:10px;}
+.chapter-label .line{height:1px;width:40px;background:var(--gold);opacity:.6;}
+.section-head{text-align:center;max-width:640px;margin:0 auto 60px;}
+.section-head h2{font-size:2.6rem;font-weight:600;font-style:italic;margin-top:8px;}
+.section-head p{margin-top:14px;color:var(--plum-soft);font-size:1.02rem;}
+
+/* ---------- ribbon divider ---------- */
+.ribbon-divider{position:relative;height:70px;display:flex;align-items:center;justify-content:center;}
+.ribbon-divider svg{width:180px;height:40px;opacity:.55;}
+
+/* ============================================================
+   HERO / LANDING
+   ============================================================ */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding-top:60px;
+}
+.hero-seal{
+  width:88px;height:88px;border-radius:50%;margin-bottom:26px;
+  background:radial-gradient(circle at 35% 30%,var(--gold-light),var(--gold) 65%,#a9803f 100%);
+  display:flex;align-items:center;justify-content:center;font-size:36px;
+  box-shadow:0 14px 30px -8px rgba(201,161,94,.6), inset 0 2px 5px rgba(255,255,255,.6);
+}
+#hero h1{
+  font-size:clamp(2.6rem,7vw,5rem);font-weight:700;font-style:italic;line-height:1.05;
+  background:linear-gradient(120deg,var(--rose-deep),var(--gold),var(--plum-soft));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+#hero .tagline{
+  margin-top:22px;font-size:1.25rem;color:var(--plum-soft);max-width:520px;
+  font-style:italic;font-family:'Cormorant Garamond',serif;
+}
+.hero-btns{margin-top:40px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;}
+.btn-primary,.btn-ghost{
+  padding:15px 30px;border-radius:40px;border:none;font-weight:700;font-size:.95rem;
+  letter-spacing:.02em;transition:transform .25s ease, box-shadow .25s ease;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;
+  box-shadow:0 14px 30px -10px rgba(212,99,137,.65);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 36px -10px rgba(212,99,137,.75);}
+.btn-ghost{
+  background:rgba(255,255,255,.5);color:var(--plum);border:1px solid var(--gold-light);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.85);transform:translateY(-3px);}
+.scroll-cue{margin-top:70px;font-family:'Poppins',sans-serif;font-size:.68rem;letter-spacing:.2em;color:var(--plum-soft);opacity:.7;animation:bob 2.2s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.timeline{max-width:780px;margin:0 auto;position:relative;}
+.timeline::before{
+  content:'';position:absolute;left:26px;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--gold),var(--rose));
+}
+@media(min-width:760px){.timeline::before{left:50%;transform:translateX(-50%);}}
+.tl-item{position:relative;margin-bottom:56px;padding-left:64px;}
+@media(min-width:760px){
+  .tl-item{width:50%;padding-left:0;}
+  .tl-item:nth-child(odd){padding-right:56px;text-align:right;}
+  .tl-item:nth-child(even){margin-left:50%;padding-left:56px;}
+}
+.tl-dot{
+  position:absolute;left:16px;top:4px;width:22px;height:22px;border-radius:50%;
+  background:var(--white);border:3px solid var(--rose);
+  display:flex;align-items:center;justify-content:center;font-size:11px;z-index:2;
+}
+@media(min-width:760px){
+  .tl-item:nth-child(odd) .tl-dot{right:-11px;left:auto;}
+  .tl-item:nth-child(even) .tl-dot{left:-11px;}
+}
+.tl-card{
+  background:var(--white);border-radius:var(--radius);padding:22px 24px;
+  box-shadow:var(--shadow);border:1px solid rgba(201,161,94,.25);
+}
+.tl-card .eyebrow{display:block;margin-bottom:4px;}
+.tl-card h3{font-size:1.4rem;font-style:italic;font-weight:600;margin-bottom:6px;}
+.tl-card p{font-size:.92rem;color:var(--plum-soft);}
+.tl-photo{
+  margin-top:12px;border-radius:14px;overflow:hidden;
+  border:6px solid #fff;box-shadow:0 10px 24px rgba(74,37,69,.2);
+  transform:rotate(-2deg);
+}
+.tl-item:nth-child(even) .tl-photo{transform:rotate(2deg);}
+.tl-photo .ph-placeholder{
+  aspect-ratio:4/3;background:linear-gradient(135deg,var(--blush-deep),var(--lavender-deep));
+  display:flex;align-items:center;justify-content:center;color:var(--plum-soft);font-size:.78rem;
+  font-family:'Poppins',sans-serif;text-align:center;padding:10px;
+}
+
+/* ============================================================
+   LOVE LETTER
+   ============================================================ */
+.letter-wrap{max-width:680px;margin:0 auto;}
+.letter-paper{
+  background:var(--white);border-radius:14px;padding:50px 44px;
+  box-shadow:var(--shadow);position:relative;
+  background-image:repeating-linear-gradient(transparent, transparent 33px, rgba(201,161,94,.18) 34px);
+}
+.letter-paper::before{
+  content:'';position:absolute;left:38px;top:0;bottom:0;width:1px;background:rgba(227,138,166,.3);
+}
+#letter-text{
+  font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-style:italic;line-height:1.85;
+  color:var(--plum);white-space:pre-wrap;min-height:220px;
+}
+.letter-sign{margin-top:26px;text-align:right;font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-style:italic;color:var(--rose-deep);}
+.type-cursor{display:inline-block;width:2px;background:var(--rose-deep);animation:blink 1s step-end infinite;}
+@keyframes blink{50%{opacity:0}}
+
+/* ============================================================
+   REASONS I LOVE YOU — flip cards
+   ============================================================ */
+.reasons-grid{
+  max-width:1040px;margin:0 auto;display:grid;gap:24px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+.flip-card{perspective:1200px;height:230px;}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+.flip-face{
+  position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;
+}
+.flip-front{
+  background:linear-gradient(150deg,var(--blush-deep),var(--lavender-deep));
+  box-shadow:var(--shadow);
+}
+.flip-front .num{font-family:'Poppins',sans-serif;font-size:.7rem;letter-spacing:.2em;color:var(--gold);margin-bottom:10px;}
+.flip-front h3{font-size:1.5rem;font-style:italic;font-weight:600;}
+.flip-back{
+  background:linear-gradient(150deg,var(--rose),var(--rose-deep));color:#fff;transform:rotateY(180deg);
+  font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-style:italic;line-height:1.5;
+}
+
+/* ============================================================
+   CONTRACT
+   ============================================================ */
+.contract-wrap{max-width:640px;margin:0 auto;}
+.contract-paper{
+  background:var(--white);border:2px solid var(--gold-light);border-radius:18px;
+  padding:44px 38px;box-shadow:var(--shadow);position:relative;
+}
+.contract-paper h3{text-align:center;font-size:1.7rem;font-style:italic;margin-bottom:6px;}
+.contract-sub{text-align:center;color:var(--plum-soft);font-size:.85rem;margin-bottom:26px;}
+.contract-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:30px;}
+.contract-list li{display:flex;gap:12px;align-items:flex-start;font-size:.96rem;}
+.contract-list li .check{color:var(--rose-deep);font-size:1.1rem;line-height:1.3;}
+.sig-row{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.sig-row input{
+  padding:12px 16px;border-radius:12px;border:1px solid var(--blush-deep);
+  background:var(--blush);font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;
+}
+#accept-btn{
+  width:100%;padding:16px;border:none;border-radius:16px;
+  background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;font-weight:700;font-size:1rem;
+  box-shadow:0 14px 30px -10px rgba(212,99,137,.65);
+}
+#certificate{display:none;margin-top:26px;text-align:center;padding:26px;border-radius:16px;
+  background:linear-gradient(150deg,var(--lavender-deep),var(--blush-deep));border:2px dashed var(--gold);}
+#certificate h4{font-style:italic;font-size:1.5rem;}
+#certificate .sig-final{margin-top:14px;font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-style:italic;color:var(--rose-deep);}
+
+/* ============================================================
+   WISH WALL
+   ============================================================ */
+.wish-wrap{max-width:680px;margin:0 auto;}
+.wish-input-row{display:flex;gap:10px;margin-bottom:26px;}
+.wish-input-row input{
+  flex:1;padding:14px 18px;border-radius:14px;border:1.5px solid var(--blush-deep);background:var(--white);
+}
+.wish-input-row button{
+  padding:0 22px;border:none;border-radius:14px;background:var(--gold);color:#fff;font-weight:700;
+}
+#wish-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
+#wish-list li{
+  background:var(--white);padding:14px 18px;border-radius:14px;box-shadow:var(--shadow);
+  display:flex;justify-content:space-between;align-items:center;font-size:.95rem;
+}
+#wish-list li button{background:none;border:none;color:var(--rose-deep);font-size:1.1rem;}
+.wish-empty{text-align:center;color:var(--plum-soft);font-style:italic;padding:20px;}
+
+/* ============================================================
+   COUNTDOWN
+   ============================================================ */
+.countdown-grid{max-width:800px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+@media(max-width:640px){.countdown-grid{grid-template-columns:repeat(2,1fr);}}
+.cd-box{
+  background:var(--white);border-radius:18px;padding:26px 10px;text-align:center;box-shadow:var(--shadow);
+}
+.cd-box .num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:var(--rose-deep);}
+.cd-box .lbl{font-family:'Poppins',sans-serif;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--plum-soft);margin-top:6px;}
+.cd-note{text-align:center;margin-top:26px;font-style:italic;color:var(--plum-soft);}
+.compat-meter{max-width:420px;margin:40px auto 0;text-align:center;}
+.compat-track{height:14px;border-radius:10px;background:var(--blush-deep);overflow:hidden;margin-top:10px;}
+.compat-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:10px;transition:width 1.6s ease;}
+
+/* ============================================================
+   SECRET MESSAGE
+   ============================================================ */
+.secret-wrap{max-width:480px;margin:0 auto;text-align:center;}
+.secret-lock{background:var(--white);border-radius:var(--radius);padding:40px 30px;box-shadow:var(--shadow);}
+.secret-lock input{
+  width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid var(--blush-deep);
+  margin:18px 0 12px;text-align:center;font-size:1.1rem;letter-spacing:.1em;
+}
+.secret-lock button{
+  padding:12px 28px;border:none;border-radius:40px;background:var(--plum);color:#fff;font-weight:700;
+}
+#secret-content{display:none;margin-top:20px;background:var(--white);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow);}
+#secret-content p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;line-height:1.7;}
+
+/* ============================================================
+   QR SURPRISE
+   ============================================================ */
+.qr-wrap{max-width:420px;margin:0 auto;text-align:center;}
+#qr-box{
+  display:inline-block;padding:22px;background:var(--white);border-radius:20px;box-shadow:var(--shadow);
+  margin-top:10px;animation:qrPulse 3s ease-in-out infinite;
+}
+@keyframes qrPulse{0%,100%{box-shadow:0 0 0 0 rgba(227,138,166,.4)}50%{box-shadow:0 0 0 18px rgba(227,138,166,0)}}
+.qr-link{display:block;margin-top:14px;color:var(--rose-deep);font-weight:600;word-break:break-all;font-size:.85rem;}
+
+/* ============================================================
+   OPEN WHEN + BOUQUET
+   ============================================================ */
+.openwhen-grid{max-width:900px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+.ow-card{
+  background:linear-gradient(150deg,var(--lavender-deep),var(--blush-deep));
+  border-radius:16px;padding:22px;text-align:center;box-shadow:var(--shadow);
+}
+.ow-card h4{font-style:italic;font-size:1.15rem;margin-bottom:10px;}
+.ow-card p{display:none;font-size:.88rem;color:var(--plum);font-style:italic;}
+.ow-card.open p{display:block;}
+.ow-card button{margin-top:10px;background:none;border:1px solid var(--gold);border-radius:20px;padding:6px 16px;font-size:.75rem;color:var(--plum);}
+
+#bouquet-wrap{text-align:center;margin-top:60px;}
+#bouquet-btn{padding:12px 26px;border:none;border-radius:40px;background:var(--gold);color:#fff;font-weight:700;}
+#bouquet-canvas{margin:20px auto 0;}
+
+/* ============================================================
+   GRAND FINALE
+   ============================================================ */
+#finale{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(180deg,var(--lavender) 0%, var(--plum) 120%);color:#fff;}
+#finale h2{font-size:clamp(2.4rem,6vw,4.2rem);font-style:italic;font-weight:700;}
+#finale p{margin-top:16px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;opacity:.9;}
+#next-chapter-btn{
+  margin-top:36px;padding:16px 34px;border:none;border-radius:40px;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--plum);font-weight:700;
+  box-shadow:0 16px 34px -10px rgba(201,161,94,.6);
+}
+.finale-photos{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+
+footer{text-align:center;padding:30px;font-size:.78rem;color:var(--plum-soft);font-family:'Poppins',sans-serif;letter-spacing:.06em;}
+
+/* music toggle */
+#music-toggle{
+  position:fixed;bottom:22px;right:22px;z-index:300;width:54px;height:54px;border-radius:50%;
+  background:var(--white);border:1px solid var(--gold-light);box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+#music-toggle.playing{animation:spin 4s linear infinite;}
+@keyframes spin{100%{transform:rotate(360deg);}}
+
+/* easter egg */
+#easter-modal{
+  display:none;position:fixed;inset:0;z-index:6000;background:rgba(74,37,69,.75);
+  align-items:center;justify-content:center;padding:20px;
+}
+#easter-modal .box{background:var(--white);border-radius:20px;padding:36px;max-width:400px;text-align:center;box-shadow:var(--shadow);}
+#easter-modal h4{font-style:italic;font-size:1.5rem;margin-bottom:10px;}
+#easter-modal button{margin-top:16px;padding:10px 24px;border:none;border-radius:30px;background:var(--rose-deep);color:#fff;font-weight:700;}
+
+@media (max-width:640px){
+  section{padding:80px 6vw;}
+  .contract-paper,.letter-paper{padding:30px 22px;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== CUSTOM CURSOR ===================== -->
+<div id="cursor-heart">
+  <svg viewBox="0 0 32 29" fill="none"><path d="M23.6 0c-3.3 0-6.2 1.9-7.6 4.7C14.6 1.9 11.7 0 8.4 0 3.8 0 0 3.8 0 8.4c0 8.4 9.3 13.4 16 20.6 6.7-7.2 16-12.2 16-20.6C32 3.8 28.2 0 23.6 0z" fill="#D46389"/></svg>
+</div>
+
+<!-- ===================== FLOATING HEART / SPARKLE BACKDROP ===================== -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- ===================== LOGIN GATE ===================== -->
+<div id="login-gate">
+  <div class="gate-hearts" id="gate-hearts"></div>
+  <div class="login-card">
+    <div class="seal">❤️</div>
+    <h1>A Special Place Made<br>Just For You ❤️</h1>
+    <p class="login-sub">Only the owner of my heart can enter.</p>
+
+    <div class="field">
+      <label for="gf-name">Girlfriend's Name</label>
+      <input type="text" id="gf-name" placeholder="Type your name, my love...">
+    </div>
+    <div class="field">
+      <label for="gf-pass">Secret Date Password</label>
+      <input type="password" id="gf-pass" placeholder="MMDDYYYY" maxlength="8" inputmode="numeric">
+    </div>
+
+    <div class="love-meter">
+      <div class="lm-label">Love Meter</div>
+      <div class="lm-track"><div class="lm-fill" id="lm-fill"></div></div>
+    </div>
+
+    <button id="login-btn">Unlock My Heart ❤️</button>
+
+    <div id="feedback-msg"></div>
+
+    <div class="hint-row">
+      <button class="hint-btn" id="hint-btn">Need a hint?</button>
+      <span style="opacity:.6;">Attempt <span id="attempt-count">0</span></span>
+    </div>
+    <div id="hint-box"></div>
+  </div>
+</div>
+
+<!-- ===================== WELCOME OVERLAY ===================== -->
+<div id="welcome-overlay">
+  <h2 id="welcome-msg">Welcome, My Love ❤️</h2>
+  <p>The door to our story is open now...</p>
+  <div class="achievement" id="soulmate-badge" style="display:none;">🏆 Achievement Unlocked — Soulmate: First Try</div>
+</div>
+
+<!-- ===================== EASTER EGG MODAL ===================== -->
+<div id="easter-modal">
+  <div class="box">
+    <div style="font-size:2.4rem;">🌸</div>
+    <h4>You found a secret!</h4>
+    <p style="font-style:italic;color:var(--plum-soft);">Psst... I fall more in love with you every single day. That's the real easter egg.</p>
+    <button onclick="document.getElementById('easter-modal').style.display='none'">Close</button>
+  </div>
+</div>
+
+<!-- ===================== MAIN SITE ===================== -->
+<div id="site">
+
+  <nav id="chapter-nav">
+    <a href="#hero" title="Landing"></a>
+    <a href="#timeline" title="Timeline"></a>
+    <a href="#letter" title="Love Letter"></a>
+    <a href="#reasons" title="Reasons"></a>
+    <a href="#contract" title="Contract"></a>
+    <a href="#wishwall" title="Wish Wall"></a>
+    <a href="#countdown" title="Countdown"></a>
+    <a href="#secret" title="Secret"></a>
+    <a href="#qr" title="QR"></a>
+    <a href="#openwhen" title="Open When"></a>
+    <a href="#finale" title="Finale"></a>
+  </nav>
+
+  <button id="music-toggle" title="Play/Pause our song">🎵</button>
+
+  <!-- 1. HERO -->
+  <section id="hero">
+    <div class="hero-seal">❤️</div>
+    <div class="eyebrow" data-aos="fade-up">Happy Monthsary, My Love</div>
+    <h1 data-aos="fade-up" data-aos-delay="80">Our Forever Story</h1>
+    <p class="tagline" id="hero-quote" data-aos="fade-up" data-aos-delay="160">Every day with you is my favorite chapter.</p>
+    <div class="hero-btns" data-aos="fade-up" data-aos-delay="240">
+      <button class="btn-primary" onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})">Start Our Journey</button>
+      <button class="btn-ghost" id="play-music-btn">▶ Play Our Song</button>
+    </div>
+    <div class="scroll-cue">SCROLL TO BEGIN</div>
+  </section>
+
+  <!-- 2. TIMELINE -->
+  <section id="timeline">
+    <div class="section-head">
+      <div class="chapter-label"><span class="line"></span><span class="eyebrow">Chapter One</span><span class="line"></span></div>
+      <h2>Our Timeline</h2>
+      <p>Every little moment that quietly became the story of us.</p>
+    </div>
+    <div class="timeline" id="timeline-list"></div>
+  </section>
+
+  <div class="ribbon-divider"><svg viewBox="0 0 180 40"><path d="M0 20 Q45 0 90 20 T180 20" stroke="#C9A15E" stroke-width="2" fill="none"/></svg></div>
+
+  <!-- 3. LOVE LETTER -->
+  <section id="letter">
+    <div class="section-head">
+      <div class="chapter-label"><span class="line"></span><span class="eyebrow">Chapter Two</span><span class="line"></span></div>
+      <h2>A Letter For You</h2>
+    </div>
+    <div class="letter-wrap">
+      <div class="letter-paper">
+        <div id="letter-text"></div>
+        <div class="letter-sign">Forever yours ❤️</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. REASONS I LOVE YOU -->
+  <section id="reasons">
+    <div class="section-head">
+      <div class="chapter-label"><span class="line"></span><span class="eyebrow">Chapter Three</span><span class="line"></span></div>
+      <h2>Reasons I Love You</h2>
+      <p>Tap a card to flip it open.</p>
+    </div>
+    <div class="reasons-grid" id="reasons-grid"></div>
+  </section>
+
+  <!-- 6. CONTRACT -->
+  <section id="contract">
+    <div class="section-head">
+      <div class="chapter-label"><span class="line"></span><span class="eyebrow">Chapter Four</span><span class="line"></span></div>
+      <h2>Lifetime Partnership Contract</h2>
+    </div>
+    <div class="contract-wrap">
+      <div class="contract-paper">
+        <h3>Our Forever Agreement</h3>
+        <p class="contract-sub">Effective from the day we met, until forever ends.</p>
+         <p style="text-align:center;font-style:italic;font-size:.92rem;color:var(--plum-soft);margin:-14px 0 22px;">"A fight doesn't end a love story. It's a chapter that two people overcome together. No matter what happens, we'll choose understanding, patience, and love." 💕</p>
+        <ul class="contract-list" id="contract-list"></ul>
+        <div class="sig-row">
+          <input type="text" id="sig-name" placeholder="Sign your name here...">
+        </div>
+        <button id="accept-btn">Accept Forever ❤️</button>
+        <div id="certificate">
+          <div style="font-size:2rem;">🏅</div>
+          <h4>Certificate of Forever</h4>
+          <p style="margin-top:8px;color:var(--plum-soft);font-size:.9rem;">This certifies that this love is official, binding, and eternal.</p>
+          <div class="sig-final" id="cert-sig"></div>
+          <!-- Downloads the certificate above as a PNG image the user can keep/share -->
+          <button id="download-cert-btn" class="btn-primary" style="margin-top:18px;">Download Certificate 📥</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. WISH WALL -->
+  <section id="wishwall">
+    <div class="section-head">
+      <div class="chapter-label"><span class="line"></span><span class="eyebrow">Chapter Five</span><span class="line"></span></div>
+      <h2>Wish Wall</h2>
+      <p>Our dreams, goals, and bucket list — saved right here on this device.</p>
+    </div>
+    <div class="wish-wrap">
+      <div class="wish-input-row">
+        <input type="text" id="wish-input" placeholder="Add a dream, goal, or place to visit together...">
+        <button id="wish-add-btn">Add ❤️</button>
+      </div>
+      <div id="wish-email-note" style="opacity:0;transition:opacity .4s;text-align:center;font-size:.82rem;color:var(--gold);font-weight:600;margin-bottom:14px;"></div>
+      <ul id="wish-list"></ul>
+    </div>
+  </section>
+
+  <!-- 8. COUNTDOWN -->
+  <section id="countdown">
+    <div class="section-head">
+      <div class="chapter-label"><span class="line"></span><span class="eyebrow">Chapter Six</span><span class="line"></span></div>
+      <h2>Us, In Numbers</h2>
+    </div>
+    <div class="countdown-grid" id="countdown-grid"></div>
+    <p class="cd-note" id="next-monthsary-note"></p>
+    <div class="compat-meter">
+      <div class="eyebrow">Couple Compatibility</div>
+      <div class="compat-track"><div class="compat-fill" id="compat-fill"></div></div>
+      <p style="margin-top:8px;font-style:italic;color:var(--plum-soft);" id="compat-text"></p>
+    </div>
+  </section>
+
+  <!-- 9. SECRET MESSAGE -->
+  <section id="secret">
+    <div class="section-head">
+      <div class="chapter-label"><span class="line"></span><span class="eyebrow">Chapter Seven</span><span class="line"></span></div>
+      <h2>A Secret Message</h2>
+    </div>
+    <div class="secret-wrap">
+      <div class="secret-lock" id="secret-lock">
+        <div style="font-size:2rem;">🔒</div>
+        <p style="color:var(--plum-soft);margin-top:8px;">This message unlocks with the same secret date.</p>
+        <input type="password" id="secret-pass" placeholder="MMDDYYYY" maxlength="8" inputmode="numeric">
+        <br>
+        <button id="secret-unlock-btn">Unlock Message</button>
+        <div id="secret-feedback" style="margin-top:10px;color:var(--rose-deep);font-weight:600;font-size:.88rem;"></div>
+      </div>
+      <div id="secret-content">
+        <p id="secret-text-content"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. QR SURPRISE -->
+  <section id="qr">
+    <div class="section-head">
+      <div class="chapter-label"><span class="line"></span><span class="eyebrow">Chapter Eight</span><span class="line"></span></div>
+      <h2>QR Code Surprise</h2>
+      <p>Scan for a private video greeting, just for you.</p>
+    </div>
+    <div class="qr-wrap">
+      <div id="qr-box"></div>
+      <span class="qr-link" id="qr-link-text">Replace VIDEO_LINK in the script with your YouTube / Drive video URL</span>
+    </div>
+  </section>
+
+  <!-- 11. OPEN WHEN + BOUQUET -->
+  <section id="openwhen">
+    <div class="section-head">
+      <div class="chapter-label"><span class="line"></span><span class="eyebrow">Chapter Nine</span><span class="line"></span></div>
+      <h2>"Open When..." Messages</h2>
+      <p>Tap an envelope whenever that moment finds you.</p>
+    </div>
+    <div class="openwhen-grid" id="openwhen-grid"></div>
+
+    <div id="bouquet-wrap">
+      <div class="eyebrow" style="margin-bottom:10px;">A Little Something</div>
+      <button id="bouquet-btn">Send a Virtual Bouquet 💐</button>
+      <div id="bouquet-canvas"></div>
+    </div>
+  </section>
+
+  <!-- 12. GRAND FINALE -->
+  <section id="finale">
+    <div class="finale-photos" id="finale-photos"></div>
+    <div class="eyebrow" style="color:var(--gold-light);">The Final Chapter (For Now)</div>
+    <h2>Happy Monthsary,<br>My Love ❤️</h2>
+    <p>Here's to every chapter we haven't written yet.</p>
+    <button id="next-chapter-btn">Begin Our Next Chapter Together</button>
+  </section>
+
+  <footer>Made with ❤️ &nbsp;•&nbsp; Our Forever Story &nbsp;•&nbsp; Since 01.16.2026</footer>
+
+</div>
+
+<!-- ============================================================
+     🎵 MUSIC — put "your song" here
+     Replace YOUR_MUSIC_FILE.mp3 below with a link to an audio file:
+       - Easiest: upload an mp3 to Google Drive / Dropbox, get a direct
+         shareable link, and paste it as the src.
+       - Or host the mp3 file yourself and put its path/URL here.
+     This is the song that plays when the visitor taps "Play Our Song"
+     or the 🎵 button (bottom-right once inside the site).
+     ============================================================ -->
+<!--<audio id="bg-music" loop preload="none">
+  <source src="music/Tahanan (c) El Manu [Official Audio].mp3" type="audio/mpeg">
+</audio>
+<!-- Optional short "success" chime sound (currently unused directly, kept for future use) -->
+<!--<audio id="sfx-success" preload="none">
+  <source src="music/Tahanan (c) El Manu [Official Audio].mp3" type="audio/mpeg">
+</audio>-->
+<audio id="bg-music" autoplay loop preload="auto">
+  <source src="music/Tahanan (c) El Manu [Official Audio].mp3" type="audio/mpeg">
+</audio>
+
+<audio id="sfx-success" autoplay loop preload="auto">
+  <source src="music/Tahanan (c) El Manu [Official Audio].mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ============================================================
+   QUICK CUSTOMIZATION GUIDE — everything you'll likely want to
+   edit lives in one of these spots:
+     📅 Password / dates      -> CONFIG.correctPassword, CONFIG.startDate
+     💌 Love letter text      -> CONFIG.loveLetter
+     🖼️ Timeline photos       -> CONFIG.timeline[i].photo (image URL)
+     🎬 Private video (QR)    -> CONFIG.videoLink
+     🎵 Background music      -> the <audio id="bg-music"> tag above
+     📧 Email notifications   -> EMAIL_CONFIG (below CONFIG)
+     🔒 Secret message        -> CONFIG.secretMessage
+   ============================================================ */
+/* ============================================================
+   CONFIG — edit everything in this block to personalize the site
+   ============================================================ */
+const CONFIG = {
+  correctPassword: "01162026", // MMDDYYYY — the day forever began
+  hints: [
+    "It's a special date.",
+    "MMDDYYYY format.",
+    "The day our forever story began."
+  ],
+  wrongMessages: [
+    "Nope, not quite... try again, cutie 😘",
+    "Close, but my heart says try again 💕",
+    "Hmm, that's not the date I'm thinking of 🌸",
+    "So close! Think about a certain special day ✨",
+    "Not it, my love — but I still love you 😉"
+  ],
+  startDate: "2026-01-16", // used for the countdown / "days together"
+
+  // 🎬 VIDEO — the QR code in "Chapter Nine" scans to this link.
+  // Upload your video privately (YouTube "Unlisted", Google Drive share
+  // link, or Google Photos shared link) and paste the URL below.
+  videoLink: "https://drive.google.com/file/d/1xqpCqot5oRlS48QxzuEJMHO2Tft9Ys8h/view?usp=sharing", // <-- replace with your private video URL
+
+  quote: "Every day with you is my favorite chapter.",
+
+  loveLetter:
+`My Love,
+
+If you're reading this, it means another month has passed with you by my side, and somehow my heart finds a new reason to love you more.
+
+I still remember the way everything changed the moment we started this story together. Every conversation, every small laugh, every quiet moment — they all led here, to us.
+
+Thank you for choosing me, again and again, one monthsary at a time.
+
+I can't wait to write the rest of our chapters with you.`,
+
+  // 🖼️ PHOTOS — each timeline entry can show a picture. Add a "photo"
+  // field with an image URL (e.g. an uploaded image link, or a path like
+  // "images/first-date.jpg" if you host the images next to this file).
+  // Leave "photo" out (or empty) to keep the placeholder box.
+  // Example: {title:"Our First Date", date:"...", text:"...", photo:"images/first-date.jpg"}
+  timeline: [
+    {title:"Our First Date", date:"Date Undefined", text:"the unexpected date where you treat me with buldak and drinks, its so memorable", photo:"image/IMG_2658.jpg"},
+    {title:"Our First Conversation", date:"November 26, 2025", text:"I was shock when I saw your chat I reply immediately becuase Im so interested with you", photo:"image/download.jpg"},
+    {title:"Our Second Date", date:"Date Undefined", text:"Mcdo date!! this is the second time we went on a date together.", photo:"image/download (1).jpg"},
+    {title:"Our Star Bucks date", date:"Date Undefined", text:"SB date for clout HAHA.", photo:"image/sbdate.png"},
+    {title:"Di ko alam kung saan toh", date:"Date Undefined", text:"di ko alam kung saan tayo netoh pero ang cute eh HAHAH", photo:"image/IMG_4443.png"},
+    {title:"Recent Memories", date:"Date Undefined", text:"A fight or an argument doesn't mean we're falling apart. It means we're learning, growing, and finding ways to understand each other better. No matter what challenges come our way, I want us to fix them together, talk things through, and choose each other every single time.️", photo:"image/2026.png"}
+  ],
+
+  reasons: [
+    "The way you laugh at your own jokes before you finish telling them.",
+    "How you notice the tiny details I forget I even told you.",
+    "Your patience with me on my hardest days.",
+    "The way you say good morning like it's the best part of your day.",
+    "How safe and understood you make me feel.",
+    "The way our silences are just as comfortable as our conversations.",
+    "Your kindness towards everyone, not just me.",
+    "How you make ordinary days feel like an adventure."
+  ],
+
+  contractTerms: [
+    "Article I – Promise of Love: Both partners agree to continue loving, supporting, and caring for one another through happy days, difficult days, and everything in between.",
+    "Article II – No Giving Up: In the event of misunderstandings, arguments, or disagreements, both partners agree to communicate honestly and work together toward a solution rather than walking away.",
+    "Article III – Team Us: Both partners acknowledge that they are on the same team. Problems will be faced together, not against each other.",
+    "Article IV – Unlimited Hugs & Reassurance: Each partner agrees to provide hugs, comfort, affection, encouragement, and reassurance whenever reasonably possible.",
+    "Article V – Respect & Trust: Both partners promise to respect each other's feelings, dreams, opinions, and personal growth while maintaining trust and loyalty.",
+    "Article VI – Making Memories: Both partners agree to continue creating beautiful memories, celebrating milestones, and cherishing every moment spent together.",
+    "Article VII – Forever Clause: This agreement symbolizes a commitment to choosing each other every day, even when things are not perfect."
+  ],
+  
+
+  openWhen: [
+    {title:"Open When... you miss me", text:"Replace with a sweet message for when they miss you."},
+    {title:"Open When... you're sad", text:"Replace with comforting words for a hard day."},
+    {title:"Open When... you need a laugh", text:"Replace with an inside joke or something silly."},
+    {title:"Open When... you doubt us", text:"Replace with reassurance about your relationship."},
+    {title:"Open When... it's a bad day", text:"Replace with encouragement for a rough day."},
+    {title:"Open When... you want to celebrate", text:"Replace with celebratory words for good news."}
+  ],
+
+  secretMessage:
+"If you're reading this, it means you still remember our special date by heart — just like I still think about you, every single hour of every single day. I'm sorry for all the things I've done that have hurt you. I'm sorry for the parts where nag kukulang ako and for the things I still haven't been able to do. I'm still a work in progress, trying every day to become a better person. I have so many plans and dreams in my mind—things I want us to experience together and memories I want us to create side by side. Little by little, you've helped shape me into a better man. I know it hasn't been easy. There are times when it's exhausting, frustrating, and repetitive, but I want you to know that I truly appreciate every effort you've made. Even if I don't become exactly 100% of what you want me to be, I promise that all the patience, guidance, and love you've invested in me will never be wasted. You will be the one who benefits from the man you've worked so hard to build, teach, and believe in. I'm sorry for making the same mistakes over and over again, and for the times I've made things difficult for you. I hope you'll continue to be patient with me as I keep growing and improving. My promise is that I'll never stop trying to become better—not only for myself, but for us. Thank you for staying, for believing in me, and for loving me through every stage of my journey. I hope we can continue growing together and stay by each other's side until we grow old. ❤️ This is my quiet promise: no matter how many monthsaries pass, my favorite place will always be wherever you are."
+};
+
+/* ============================================================
+   EMAIL CONFIG — get a wish-wall notification in your own Gmail
+   ------------------------------------------------------------
+   This page has no server, so it can't email you on its own —
+   but EmailJS lets a plain HTML page send email for free. Setup
+   (~5 minutes, one time only):
+     1. Create a free account at https://www.emailjs.com
+     2. Email Services -> Add a new service -> connect your Gmail.
+        Copy the SERVICE ID it gives you.
+     3. Email Templates -> Create Template. Use these variables in
+        the template body: {{from_name}} and {{message}}
+        Copy the TEMPLATE ID it gives you.
+     4. Account -> General -> copy your PUBLIC KEY.
+     5. Paste all three below, set enabled:true, and set toEmail
+        to the Gmail address you want wishes sent to.
+   Until you do this, wishes still save locally on the wish wall,
+   they just won't be emailed to you.
+   ============================================================ */
+const EMAIL_CONFIG = {
+  enabled: true,                       // <-- set to true after setup
+  publicKey: "oHycgXmcMJJ5QxE4T", // 📧 EmailJS "Public Key" (Account -> General)
+  serviceId: "service_jldn7t9", // 📧 EmailJS "Service ID" (Email Services)
+  templateId: "template_7w3vc19", // 📧 EmailJS "Template ID" (Email Templates)
+  toEmail: "mikopepito09@gmail.com"      // <-- 📧 YOUR EMAIL — wish-wall entries get sent here
+};
+
+/* ============================================================
+   SAFETY NET — if a CDN script (confetti/gsap/AOS/qrcode/emailjs)
+   is ever slow, blocked, or fails to load, these fallbacks make
+   sure nothing throws and silently breaks the rest of the page
+   (this is what was stopping some sections from advancing before).
+   ============================================================ */
+window.confetti = window.confetti || function(){};
+window.gsap = window.gsap || {
+  to:(t,o)=>{ if(o && typeof o.onComplete==='function') o.onComplete(); },
+  fromTo:(t,f,o)=>{ if(o && typeof o.onComplete==='function') o.onComplete(); }
+};
+window.AOS = window.AOS || { init:function(){} };
+
+/* ============================================================
+   SAFE STORAGE — some browsers/preview windows block or throw on
+   localStorage (private browsing, sandboxed previews, some file://
+   setups). A thrown error here would otherwise stop the rest of
+   this script from running, which is what made whole sections
+   (wish wall, countdown, secret message, QR, etc.) disappear after
+   reloading — everything AFTER the failure point never ran.
+   This wrapper never throws: if real localStorage isn't usable it
+   quietly falls back to an in-memory store for that visit instead.
+   ============================================================ */
+const memoryStore = {};
+const safeStorage = {
+  get(key){
+    try{ return localStorage.getItem(key); }
+    catch(e){ return Object.prototype.hasOwnProperty.call(memoryStore,key) ? memoryStore[key] : null; }
+  },
+  set(key,val){
+    try{ localStorage.setItem(key,val); }
+    catch(e){ memoryStore[key]=val; }
+  }
+};
+
+/* ============================================================
+   CURSOR
+   ============================================================ */
+const cursor = document.getElementById('cursor-heart');
+let trailPool = [];
+document.addEventListener('mousemove', e=>{
+  cursor.style.left = e.clientX+'px';
+  cursor.style.top = e.clientY+'px';
+  if(Math.random()<0.25){
+    const t = document.createElement('div');
+    t.className='cursor-trail';
+    t.style.left = e.clientX+'px';
+    t.style.top = e.clientY+'px';
+    document.body.appendChild(t);
+    gsap.to(t,{opacity:0,scale:0,duration:.8,onComplete:()=>t.remove()});
+  }
+});
+
+/* ============================================================
+   BACKGROUND CANVAS — floating hearts + sparkles
+   ============================================================ */
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=document.documentElement.scrollHeight;}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+const particles = [];
+const PARTICLE_COUNT = window.innerWidth < 700 ? 22 : 40;
+function makeParticle(){
+  const isHeart = Math.random() > 0.4;
+  return {
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    size: isHeart ? (8+Math.random()*14) : (2+Math.random()*3),
+    speed: 0.2+Math.random()*0.6,
+    drift: (Math.random()-0.5)*0.4,
+    isHeart,
+    opacity: 0.15+Math.random()*0.35,
+    sway: Math.random()*Math.PI*2
+  };
+}
+for(let i=0;i<PARTICLE_COUNT;i++) particles.push(makeParticle());
+
+function drawHeart(x,y,size,opacity){
+  ctx.save();
+  ctx.globalAlpha = opacity;
+  ctx.fillStyle = '#E38AA6';
+  ctx.beginPath();
+  const s = size/16;
+  ctx.moveTo(x, y+4*s);
+  ctx.bezierCurveTo(x, y, x-8*s, y, x-8*s, y+4*s);
+  ctx.bezierCurveTo(x-8*s, y+8*s, x, y+12*s, x, y+16*s);
+  ctx.bezierCurveTo(x, y+12*s, x+8*s, y+8*s, x+8*s, y+4*s);
+  ctx.bezierCurveTo(x+8*s, y, x, y, x, y+4*s);
+  ctx.fill();
+  ctx.restore();
+}
+function drawSparkle(x,y,size,opacity){
+  ctx.save();
+  ctx.globalAlpha=opacity;
+  ctx.fillStyle='#C9A15E';
+  ctx.beginPath();
+  ctx.arc(x,y,size,0,Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+}
+function animateBg(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    p.y -= p.speed;
+    p.sway += 0.01;
+    p.x += Math.sin(p.sway)*0.3 + p.drift*0.05;
+    if(p.y < -20){p.y = canvas.height+20; p.x = Math.random()*canvas.width;}
+    if(p.isHeart) drawHeart(p.x,p.y,p.size,p.opacity);
+    else drawSparkle(p.x,p.y,p.size,p.opacity);
+  });
+  requestAnimationFrame(animateBg);
+}
+animateBg();
+
+/* small heart burst used on hover of gate + buttons */
+function heartBurst(x,y,count=14){
+  for(let i=0;i<count;i++){
+    const el=document.createElement('div');
+    el.style.position='fixed';
+    el.style.left=x+'px';el.style.top=y+'px';
+    el.style.fontSize=(12+Math.random()*14)+'px';
+    el.style.pointerEvents='none';el.style.zIndex=9997;
+    el.textContent='❤';
+    el.style.color = Math.random()>0.5 ? '#E38AA6':'#C9A15E';
+    document.body.appendChild(el);
+    const angle = Math.random()*Math.PI*2;
+    const dist = 60+Math.random()*80;
+    gsap.to(el,{
+      x: Math.cos(angle)*dist, y: Math.sin(angle)*dist - 40,
+      opacity:0, duration:1+Math.random()*.6, ease:'power2.out',
+      onComplete:()=>el.remove()
+    });
+  }
+}
+
+/* ============================================================
+   LOGIN GATE LOGIC
+   ============================================================ */
+let attempts = 0;
+let hintIndex = -1;
+const lmFill = document.getElementById('lm-fill');
+const passInput = document.getElementById('gf-pass');
+const nameInput = document.getElementById('gf-name');
+const feedback = document.getElementById('feedback-msg');
+const attemptCountEl = document.getElementById('attempt-count');
+
+passInput.addEventListener('input', ()=>{
+  const pct = Math.min(100, 8 + passInput.value.length*11);
+  lmFill.style.width = pct+'%';
+});
+
+/* ============================================================
+   LOCAL PERSISTENCE — keeps what the user typed even if the
+   page is closed/reloaded (all stored in the browser's
+   localStorage, on this device only, nothing sent anywhere).
+   ============================================================ */
+// 1) Refill the name field if they've typed it before (so it's never lost).
+if(safeStorage.get('ofs_name')){
+  nameInput.value = safeStorage.get('ofs_name');
+}
+// 2) If they already unlocked the site once on this device, skip the
+//    gate entirely on future visits/reloads instead of asking again.
+if(safeStorage.get('ofs_logged_in') === 'true'){
+  document.getElementById('login-gate').style.display = 'none';
+  document.getElementById('site').classList.add('show');
+  initSite();
+}
+
+document.getElementById('hint-btn').addEventListener('click', ()=>{
+  hintIndex = Math.min(hintIndex+1, CONFIG.hints.length-1);
+  document.getElementById('hint-box').textContent = "💡 Hint: " + CONFIG.hints[hintIndex];
+});
+
+// floating hearts inside the login card
+const gateHearts = document.getElementById('gate-hearts');
+for(let i=0;i<10;i++){
+  const h = document.createElement('div');
+  h.textContent='❤';
+  h.style.position='absolute';
+  h.style.left = Math.random()*100+'%';
+  h.style.bottom='-30px';
+  h.style.color='rgba(255,255,255,.35)';
+  h.style.fontSize=(10+Math.random()*16)+'px';
+  gateHearts.appendChild(h);
+  gsap.to(h,{
+    y:-500-Math.random()*300, x:(Math.random()-0.5)*100, rotation:Math.random()*180,
+    duration:8+Math.random()*6, repeat:-1, delay:Math.random()*6, ease:'none'
+  });
+}
+
+document.getElementById('login-btn').addEventListener('click', attemptLogin);
+passInput.addEventListener('keydown', e=>{ if(e.key==='Enter') attemptLogin(); });
+
+function attemptLogin(){
+  const name = nameInput.value.trim();
+  const pass = passInput.value.trim();
+  if(!name){
+    feedback.textContent = "Don't forget to tell me your name, love 🌷";
+    return;
+  }
+  attempts++;
+  attemptCountEl.textContent = attempts;
+
+  if(pass === CONFIG.correctPassword){
+    safeStorage.set('ofs_name', name);
+    safeStorage.set('ofs_logged_in', 'true'); // remembers this device unlocked the gate
+    loginSuccess(attempts===1);
+  } else {
+    const msg = CONFIG.wrongMessages[Math.floor(Math.random()*CONFIG.wrongMessages.length)];
+    feedback.textContent = msg;
+    gsap.fromTo('.login-card',{x:-8},{x:8,duration:.06,repeat:5,yoyo:true,clearProps:'x'});
+  }
+}
+
+function loginSuccess(firstTry){
+  // confetti + hearts
+  if(typeof confetti === 'function'){
+    confetti({particleCount:120, spread:90, origin:{y:.5}, colors:['#E38AA6','#C9A15E','#EDE3F7','#FFFDFB']});
+  }
+  heartBurst(window.innerWidth/2, window.innerHeight/2, 26);
+  playChime();
+
+  document.getElementById('welcome-overlay').style.display='flex';
+  if(firstTry) document.getElementById('soulmate-badge').style.display='inline-block';
+
+  setTimeout(()=>{
+    document.getElementById('login-gate').classList.add('hidden');
+    document.getElementById('welcome-overlay').style.display='none';
+    const site = document.getElementById('site');
+    site.classList.add('show');
+    document.title = "Our Forever Story ❤️";
+    initSite();
+  }, 2600);
+}
+
+function playChime(){
+  try{
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ac = new AudioCtx();
+    const notes = [523.25,659.25,783.99,1046.5];
+    notes.forEach((freq,i)=>{
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type='sine'; osc.frequency.value=freq;
+      osc.connect(gain); gain.connect(ac.destination);
+      const start = ac.currentTime + i*0.14;
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(0.15, start+0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, start+0.5);
+      osc.start(start); osc.stop(start+0.5);
+    });
+  }catch(e){/* audio unsupported, skip silently */}
+}
+
+/* ============================================================
+   SITE INIT — runs once after successful login
+   ============================================================ */
+function initSite(){
+  const name = safeStorage.get('ofs_name') || 'My Love';
+
+  AOS.init({duration:800, once:true, offset:60});
+  resizeCanvas();
+
+  if(EMAIL_CONFIG.enabled && typeof emailjs !== 'undefined'){
+    try{ emailjs.init({publicKey: EMAIL_CONFIG.publicKey}); }catch(e){ /* ignore if not configured yet */ }
+  }
+
+  document.getElementById('hero-quote').textContent = CONFIG.quote;
+
+  // Each section builds independently: if one throws an error, it's
+  // logged to the console AND a small visible note is shown in that
+  // section, instead of a silently blank box — and the rest of the
+  // page still loads normally either way.
+  const sections = [
+    ['timeline', buildTimeline, 'timeline-list'],
+    ['letter', typeLetter, 'letter-text'],
+    ['reasons', buildReasons, 'reasons-grid'],
+    ['contract', buildContract, 'contract-list'],
+    ['wish wall', initWishWall, 'wish-list'],
+    ['countdown', buildCountdown, 'countdown-grid'],
+    ['secret message', initSecret, 'secret-lock'],
+    ['QR code', buildQR, 'qr-box'],
+    ['open-when cards', buildOpenWhen, 'openwhen-grid'],
+    ['bouquet', initBouquet, 'bouquet-wrap'],
+    ['finale', ()=>initFinale(name), null],
+    ['chapter nav', initChapterNav, null],
+    ['music toggle', initMusicToggle, null],
+    ['easter egg', initEasterEgg, null]
+  ];
+  sections.forEach(([label, fn, containerId])=>{
+    try{ fn(); }
+    catch(e){
+      console.error('Our Forever Story — "'+label+'" section failed to load:', e);
+      const container = containerId && document.getElementById(containerId);
+      if(container){
+        const note = document.createElement('p');
+        note.style.cssText = 'text-align:center;font-size:.85rem;color:var(--plum-soft);font-style:italic;padding:10px;';
+        note.textContent = 'This part had trouble loading — try refreshing the page.';
+        container.appendChild(note);
+      }
+    }
+  });
+}
+
+/* ---------- Timeline ---------- */
+function buildTimeline(){
+  const list = document.getElementById('timeline-list');
+  CONFIG.timeline.forEach((item,i)=>{
+    const div = document.createElement('div');
+    div.className='tl-item';
+    div.setAttribute('data-aos', i%2===0 ? 'fade-right':'fade-left');
+    // 🖼️ If a "photo" URL was set on this item in CONFIG.timeline, show the
+    // real image; otherwise fall back to the placeholder box (reminder to
+    // add one). This is where uploaded/linked photos get displayed.
+    const photoHTML = item.photo
+      ? `<img src="${item.photo}" alt="${item.title}">`
+      : `<div class="ph-placeholder">📷 Replace with photo: ${item.title}</div>`;
+    div.innerHTML = `
+      <div class="tl-dot">❤</div>
+      <div class="tl-card">
+        <span class="eyebrow">${item.date}</span>
+        <h3>${item.title}</h3>
+        <p>${item.text}</p>
+        <div class="tl-photo">${photoHTML}</div>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+
+/* ---------- Love letter typewriter ---------- */
+function typeLetter(){
+  const el = document.getElementById('letter-text');
+  let i=0;
+  const text = CONFIG.loveLetter;
+  el.innerHTML = '<span class="type-cursor">&nbsp;</span>';
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        obs.disconnect();
+        const timer = setInterval(()=>{
+          el.textContent = text.slice(0,i);
+          i++;
+          if(i>text.length){clearInterval(timer);}
+        }, 18);
+      }
+    });
+  },{threshold:.3});
+  obs.observe(document.getElementById('letter'));
+}
+
+/* ---------- Reasons flip cards ---------- */
+function buildReasons(){
+  const grid = document.getElementById('reasons-grid');
+  CONFIG.reasons.forEach((reason,i)=>{
+    const card = document.createElement('div');
+    card.className='flip-card';
+    card.setAttribute('data-aos','zoom-in');
+    card.setAttribute('data-aos-delay', (i%4)*80);
+    card.innerHTML = `
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <span class="num">Reason ${String(i+1).padStart(2,'0')}</span>
+          <h3>❤</h3>
+          <span style="font-size:.75rem;color:var(--plum-soft);font-family:'Poppins',sans-serif;">Tap to reveal</span>
+        </div>
+        <div class="flip-face flip-back">${reason}</div>
+      </div>`;
+    card.addEventListener('click', ()=>card.classList.toggle('flipped'));
+    grid.appendChild(card);
+  });
+}
+
+/* ---------- Contract ---------- */
+function buildContract(){
+  const list = document.getElementById('contract-list');
+  CONFIG.contractTerms.forEach(term=>{
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="check">❤</span><span>${term}</span>`;
+    list.appendChild(li);
+  });
+
+  const sigInput = document.getElementById('sig-name');
+
+  // Restore a previously typed (but maybe not yet submitted) signature,
+  // and re-show the certificate if they already signed it before —
+  // so reloading the page never loses their signature.
+  const savedSig = safeStorage.get('ofs_signature');
+  if(savedSig) sigInput.value = savedSig;
+  sigInput.addEventListener('input', ()=>{
+    safeStorage.set('ofs_signature', sigInput.value.trim());
+  });
+  if(safeStorage.get('ofs_contract_accepted') === 'true' && savedSig){
+    document.getElementById('certificate').style.display='block';
+    document.getElementById('cert-sig').textContent = savedSig;
+  }
+
+  document.getElementById('accept-btn').addEventListener('click', ()=>{
+    const sig = document.getElementById('sig-name').value.trim();
+    if(!sig){ document.getElementById('sig-name').focus(); return; }
+    document.getElementById('certificate').style.display='block';
+    document.getElementById('cert-sig').textContent = sig;
+    //safeStorage.set('ofs_signature', sig);
+    //safeStorage.set('ofs_contract_accepted', 'true');
+    safeStorage.set('ofs_signature', sig);
+    safeStorage.set('ofs_contract_accepted', 'true');
+    safeStorage.set('ofs_signed_date', new Date().toLocaleDateString());
+    confetti && confetti({particleCount:200, spread:120, origin:{y:.5}, colors:['#E38AA6','#C9A15E','#DDD0F2']});
+    heartBurst(window.innerWidth/2, window.innerHeight/2, 30);
+    document.getElementById('certificate').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  // 📥 Download the certificate as a PNG image (uses html2canvas, loaded
+  // in the <head>). Falls back to suggesting a screenshot if it fails.
+  document.getElementById('download-cert-btn').addEventListener('click', ()=>{
+    
+    generateContractPDF();
+  });
+}
+
+//function downloadCertificate(){
+  //const certEl = document.getElementById('certificate');
+  //const btn = document.getElementById('download-cert-btn');
+  //if(typeof html2canvas !== 'function'){
+   // alert('Could not load the download tool — try taking a screenshot of the certificate instead!');
+   // return;
+ // }
+ // btn.style.display = 'none'; // hide the button itself from the captured image
+//  html2canvas(certEl, {backgroundColor:'#FBE7EF', scale:2}).then(canvas=>{
+ //   btn.style.display = '';
+   // const link = document.createElement('a');
+   // link.download = 'Our-Forever-Certificate.png';
+   // link.href = canvas.toDataURL('image/png');
+    //link.click();
+  //}).catch(()=>{
+   // btn.style.display = '';
+   // alert('Could not generate the certificate image — try taking a screenshot instead!');
+ // });
+//}
+// 📄 Builds a real text PDF of the full agreement (not just a screenshot),
+// using jsPDF (loaded in <head>). Pulls the terms straight from
+// CONFIG.contractTerms so it always matches what's on the page.
+function generateContractPDF(){
+  if(!window.jspdf){
+    alert('Could not load the PDF tool — try again in a moment.');
+    return;
+  }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF('p','mm','a4');
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const margin = 20;
+  const maxWidth = pageWidth - margin*2;
+  let y = 25;
+
+  doc.setFont('times','italic');
+  doc.setFontSize(22);
+  doc.text('Forever Together Agreement', pageWidth/2, y, {align:'center'});
+  y += 10;
+
+  doc.setFont('times','normal');
+  doc.setFontSize(11);
+  doc.text('Effective from the day we met, until forever ends.', pageWidth/2, y, {align:'center'});
+  y += 14;
+
+  doc.setFontSize(12);
+  CONFIG.contractTerms.forEach((term, i)=>{
+    const lines = doc.splitTextToSize(`${i+1}. ${term}`, maxWidth);
+    if(y + lines.length*7 > 270){ doc.addPage(); y = 25; }
+    doc.text(lines, margin, y);
+    y += lines.length*7 + 5;
+  });
+
+  y += 6;
+  doc.setFont('times','italic');
+  const note = doc.splitTextToSize(
+    'A fight doesn\'t end a love story. It\'s a chapter that two people overcome together. No matter what happens, we\'ll choose understanding, patience, and love.',
+    maxWidth
+  );
+  if(y + note.length*7 > 270){ doc.addPage(); y = 25; }
+  doc.text(note, margin, y);
+  y += note.length*7 + 18;
+
+  const sig = safeStorage.get('ofs_signature') || '____________________';
+  const signedDate = safeStorage.get('ofs_signed_date') || new Date().toLocaleDateString();
+  if(y > 260){ doc.addPage(); y = 25; }
+  doc.setFont('times','normal');
+  doc.setFontSize(12);
+  doc.text(`Signed: ${sig}`, margin, y);
+  y += 8;
+  doc.text(`Date Signed: ${signedDate}`, margin, y);
+
+  doc.save('Our-Forever-Agreement.pdf');
+}
+
+/* ---------- Wish Wall (localStorage) ----------
+   Wishes typed here are saved in the browser's localStorage under the
+   key "ofs_wishes", so they survive page reloads/closing the tab on
+   this same device/browser. */
+function initWishWall(){
+  renderWishes();
+  document.getElementById('wish-add-btn').addEventListener('click', addWish);
+  document.getElementById('wish-input').addEventListener('keydown', e=>{if(e.key==='Enter') addWish();});
+}
+function getWishes(){
+  try{
+    const parsed = JSON.parse(safeStorage.get('ofs_wishes')||'[]');
+    return Array.isArray(parsed) ? parsed : [];
+  }catch(e){ return []; }
+}
+function saveWishes(w){ safeStorage.set('ofs_wishes', JSON.stringify(w)); }
+function addWish(){
+  const input = document.getElementById('wish-input');
+  const val = input.value.trim();
+  if(!val) return;
+  const wishes = getWishes();
+  wishes.push(val);
+  saveWishes(wishes);
+  input.value='';
+  renderWishes();
+  notifyWishByEmail(val);
+}
+
+function notifyWishByEmail(wishText){
+  const from = safeStorage.get('ofs_name') || 'Someone special';
+  if(EMAIL_CONFIG.enabled && typeof emailjs !== 'undefined'){
+    try{
+      emailjs.send(EMAIL_CONFIG.serviceId, EMAIL_CONFIG.templateId, {
+        from_name: from,
+        message: wishText,
+        to_email: EMAIL_CONFIG.toEmail
+      }).then(()=>{
+        showWishNote('Sent to your inbox 💌');
+      }).catch(()=>{
+        showWishNote('Saved here, but the email didn\'t send — check your EmailJS setup.');
+        console.error("EMAILJS ERROR:", error);
+  alert(JSON.stringify(error));
+      });
+    }catch(e){
+      showWishNote('Saved here, but the email didn\'t send — check your EmailJS setup.');
+    }
+  }
+}
+function showWishNote(text){
+  const note = document.getElementById('wish-email-note');
+  if(!note) return;
+  note.textContent = text;
+  note.style.opacity = '1';
+  clearTimeout(window._wishNoteTimer);
+  window._wishNoteTimer = setTimeout(()=>{ note.style.opacity='0'; }, 3200);
+}
+
+function renderWishes(){
+  const wishes = getWishes();
+  const ul = document.getElementById('wish-list');
+  ul.innerHTML='';
+  if(wishes.length===0){
+    ul.innerHTML = '<li class="wish-empty" style="grid-column:1/-1;">No wishes yet — add your first dream together ❤️</li>';
+    return;
+  }
+  wishes.forEach((w,i)=>{
+    const li=document.createElement('li');
+    const mailtoHref = 'mailto:' + encodeURIComponent(EMAIL_CONFIG.toEmail) +
+      '?subject=' + encodeURIComponent('A wish from our Wish Wall') +
+      '&body=' + encodeURIComponent(w);
+    li.innerHTML = `<span>💫 ${w}</span>
+      <span style="display:flex;gap:10px;align-items:center;">
+        <a href="${mailtoHref}" title="Email me this wish" style="text-decoration:none;font-size:1rem;">✉️</a>
+        <button data-i="${i}">✕</button>
+      </span>`;
+    li.querySelector('button').addEventListener('click', ()=>{
+      const arr = getWishes(); arr.splice(i,1); saveWishes(arr); renderWishes();
+    });
+    ul.appendChild(li);
+  });
+}
+
+/* ---------- Countdown / compatibility ---------- */
+function buildCountdown(){
+  const start = new Date(CONFIG.startDate+'T00:00:00');
+  const now = new Date();
+  const diffMs = now - start;
+  const days = Math.floor(diffMs/(1000*60*60*24));
+  const months = (now.getFullYear()-start.getFullYear())*12 + (now.getMonth()-start.getMonth()) - (now.getDate()<start.getDate()?1:0);
+  const hours = Math.floor((diffMs/(1000*60*60))%24);
+
+  let nextMonthsary = new Date(now.getFullYear(), now.getMonth(), start.getDate());
+  if(nextMonthsary <= now) nextMonthsary = new Date(now.getFullYear(), now.getMonth()+1, start.getDate());
+  const daysToNext = Math.ceil((nextMonthsary-now)/(1000*60*60*24));
+
+  const grid = document.getElementById('countdown-grid');
+  const stats = [
+    {num:days, lbl:'Days Together'},
+    {num:months, lbl:'Months Together'},
+    {num:hours, lbl:'Hours (today)'},
+    {num:daysToNext, lbl:'Days To Next Monthsary'}
+  ];
+  grid.innerHTML='';
+  stats.forEach(s=>{
+    const box = document.createElement('div');
+    box.className='cd-box'; box.setAttribute('data-aos','fade-up');
+    box.innerHTML = `<div class="num">${s.num}</div><div class="lbl">${s.lbl}</div>`;
+    grid.appendChild(box);
+  });
+  document.getElementById('next-monthsary-note').textContent =
+    `Our next monthsary is on ${nextMonthsary.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} — ${daysToNext} day(s) to go!`;
+
+  // compatibility meter — playful, deterministic-ish based on days together
+  const pct = 92 + (days % 8);
+  const fill = Math.min(100,pct);
+  const compatObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        document.getElementById('compat-fill').style.width = fill+'%';
+        document.getElementById('compat-text').textContent = fill+'% compatible — basically soulmates.';
+        compatObs.disconnect();
+      }
+    });
+  },{threshold:.4});
+  compatObs.observe(document.getElementById('countdown'));
+}
+
+/* ---------- Secret message ---------- */
+function initSecret(){
+  document.getElementById('secret-unlock-btn').addEventListener('click', ()=>{
+    const val = document.getElementById('secret-pass').value.trim();
+    if(val === CONFIG.correctPassword){
+      document.getElementById('secret-lock').style.display='none';
+      document.getElementById('secret-content').style.display='block';
+      document.getElementById('secret-text-content').textContent = CONFIG.secretMessage;
+      confetti && confetti({particleCount:80, spread:70, origin:{y:.6}, colors:['#E38AA6','#C9A15E']});
+    } else {
+      document.getElementById('secret-feedback').textContent = "Not quite — think about our special date 💭";
+    }
+  });
+}
+
+/* ---------- QR code ---------- */
+function buildQR(){
+  try{
+    if(typeof QRCode !== 'undefined'){
+      new QRCode(document.getElementById('qr-box'), {
+        text: CONFIG.videoLink,
+        width:180, height:180,
+        colorDark:"#4A2545", colorLight:"#FFFDFB"
+      });
+    } else {
+      document.getElementById('qr-box').innerHTML = '<a href="'+CONFIG.videoLink+'" style="font-weight:700;">Tap here for the video ❤️</a>';
+    }
+  }catch(e){
+    document.getElementById('qr-box').innerHTML = '<a href="'+CONFIG.videoLink+'" style="font-weight:700;">Tap here for the video ❤️</a>';
+  }
+ // document.getElementById('qr-link-text').textContent = CONFIG.videoLink; 
+ document.getElementById('qr-link-text').style.display = 'none';
+}
+
+/* ---------- Open When cards ---------- */
+function buildOpenWhen(){
+  const grid = document.getElementById('openwhen-grid');
+  CONFIG.openWhen.forEach(item=>{
+    const card = document.createElement('div');
+    card.className='ow-card';
+    card.setAttribute('data-aos','fade-up');
+    card.innerHTML = `<div style="font-size:1.8rem;">💌</div><h4>${item.title}</h4><p>${item.text}</p><button>Open</button>`;
+    card.querySelector('button').addEventListener('click', (e)=>{
+      e.stopPropagation();
+      card.classList.toggle('open');
+      card.querySelector('button').textContent = card.classList.contains('open') ? 'Close' : 'Open';
+    });
+    grid.appendChild(card);
+  });
+}
+
+/* ---------- Virtual bouquet ---------- */
+function initBouquet(){
+  document.getElementById('bouquet-btn').addEventListener('click', ()=>{
+    const wrap = document.getElementById('bouquet-canvas');
+    wrap.innerHTML='';
+    const flowers = ['🌷','🌹','🌸','💐','🌺'];
+    for(let i=0;i<9;i++){
+      const f = document.createElement('span');
+      f.textContent = flowers[Math.floor(Math.random()*flowers.length)];
+      f.style.fontSize = (24+Math.random()*20)+'px';
+      f.style.display='inline-block';
+      f.style.opacity=0;
+      f.style.transform='translateY(40px) scale(.5)';
+      wrap.appendChild(f);
+      gsap.to(f,{opacity:1, y:0, scale:1, duration:.6, delay:i*0.08, ease:'back.out(1.7)'});
+    }
+    confetti && confetti({particleCount:60, spread:80, origin:{y:.8}, colors:['#E38AA6','#C9A15E','#DDD0F2']});
+  });
+}
+
+/* ---------- Finale ---------- */
+function initFinale(name){
+  document.getElementById('welcome-msg'); // no-op guard
+  const finale = document.getElementById('finale');
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        launchFireworks();
+        obs.disconnect();
+      }
+    });
+  },{threshold:.5});
+  obs.observe(finale);
+
+  document.getElementById('next-chapter-btn').addEventListener('click', ()=>{
+    confetti && confetti({particleCount:250, spread:160, origin:{y:.6}, colors:['#E38AA6','#C9A15E','#EDE3F7','#FFFDFB']});
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+}
+function launchFireworks(){
+  if(typeof confetti !== 'function') return;
+  const duration = 2500;
+  const end = Date.now()+duration;
+  (function frame(){
+    confetti({particleCount:6, angle:60, spread:55, origin:{x:0}, colors:['#E38AA6','#C9A15E']});
+    confetti({particleCount:6, angle:120, spread:55, origin:{x:1}, colors:['#EDE3F7','#C9A15E']});
+    if(Date.now() < end) requestAnimationFrame(frame);
+  })();
+}
+
+/* ---------- Chapter nav dots ---------- */
+function initChapterNav(){
+  const navLinks = document.querySelectorAll('#chapter-nav a');
+  const sections = Array.from(navLinks).map(a=>document.querySelector(a.getAttribute('href')));
+  window.addEventListener('scroll', ()=>{
+    let current = sections[0];
+    sections.forEach(sec=>{
+      if(sec && window.scrollY + window.innerHeight/2 >= sec.offsetTop) current = sec;
+    });
+    navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#'+current.id));
+  });
+}
+
+/* ---------- Music toggle ---------- */
+/*function initMusicToggle(){
+  const music = document.getElementById('bg-music');
+  const toggleBtn = document.getElementById('music-toggle');
+  const heroPlayBtn = document.getElementById('play-music-btn');
+  let playing=false;
+  function toggle(){
+    if(playing){ music.pause(); toggleBtn.classList.remove('playing'); heroPlayBtn.textContent='▶ Play Our Song'; }
+    else { music.play().catch(()=>{}); toggleBtn.classList.add('playing'); heroPlayBtn.textContent='❚❚ Pause Our Song'; }
+    playing=!playing;
+  }
+  toggleBtn.addEventListener('click', toggle);
+  heroPlayBtn.addEventListener('click', toggle);
+}
+/* ---------- Music toggle ---------- */
+function initMusicToggle(){
+  const music = document.getElementById('bg-music');
+  const toggleBtn = document.getElementById('music-toggle');
+  const heroPlayBtn = document.getElementById('play-music-btn');
+
+  // Try autoplay
+  music.volume = 0.5;
+
+  music.play()
+    .then(() => {
+      toggleBtn.classList.add('playing');
+      heroPlayBtn.textContent = '❚❚ Pause Our Song';
+    })
+    .catch(err => {
+      console.log('Autoplay blocked:', err);
+    });
+
+  function toggle(){
+    if(music.paused){
+      music.play();
+      toggleBtn.classList.add('playing');
+      heroPlayBtn.textContent = '❚❚ Pause Our Song';
+    }else{
+      music.pause();
+      toggleBtn.classList.remove('playing');
+      heroPlayBtn.textContent = '▶ Play Our Song';
+    }
+  }
+
+  toggleBtn.addEventListener('click', toggle);
+  heroPlayBtn.addEventListener('click', toggle);
+}
+/* ---------- Easter egg: click the hero seal 5 times ---------- */
+function initEasterEgg(){
+  let count=0;
+  document.querySelector('.hero-seal').addEventListener('click', ()=>{
+    count++;
+    if(count>=5){
+      document.getElementById('easter-modal').style.display='flex';
+      count=0;
+    }
+  });
+}
+</script>
+</body>
+</html>
